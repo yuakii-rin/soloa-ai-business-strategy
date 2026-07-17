@@ -1,0 +1,45 @@
+.page { display: grid; gap: var(--space-8); padding-bottom: var(--space-8); }
+.pageHeader { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-7); padding-bottom: var(--space-6); border-bottom: 1px solid var(--border); }
+.pageHeader h1 { margin: 0; color: var(--text-primary); font: 620 32px/1.25 var(--font-english), var(--font-chinese); letter-spacing: -.03em; }
+.pageHeader p { max-width: 42em; margin: var(--space-2) 0 0; color: var(--text-secondary); font-size: 16px; line-height: 1.7; }
+.status { display: grid; justify-items: end; gap: var(--space-2); color: var(--text-muted); font-size: 13px; white-space: nowrap; }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.metrics > article > div { font-size: clamp(20px, 2.2vw, 28px); line-height: 1.35; }
+.cardGrid, .segmentGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+.opportunities { display: grid; gap: var(--space-5); }
+.analysisList, .summaryGrid, .customerList { display: grid; margin: 0; gap: var(--space-4); }
+.analysisList > div, .summaryGrid > div, .customerList > div { min-width: 0; }
+.analysisList dt, .summaryGrid dt, .customerList dt, .eyebrow { margin-bottom: var(--space-1); color: var(--text-primary); font-size: 13px; font-weight: 650; letter-spacing: .02em; }
+.analysisList dd, .summaryGrid dd, .customerList dd { margin: 0; color: var(--text-secondary); font-size: 16px; line-height: 1.7; overflow-wrap: anywhere; }
+.summaryGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.customerList dd { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.insightActions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.insightActions button { min-height: 36px; padding-block: var(--space-1); }
+.activeAction { border-color: var(--accent) !important; background: var(--sidebar-active) !important; color: var(--accent) !important; }
+.opportunityGrid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); gap: var(--space-6); }
+.fitPanel { display: grid; align-content: start; gap: var(--space-4); border-left: 1px solid var(--border); padding-left: var(--space-5); }
+.fitPanel p { margin: var(--space-1) 0 0; color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
+.loading { color: var(--text-secondary); }
+.keyFinding { margin:0; color:var(--text-primary); font-size:20px; font-weight:620; line-height:1.5; }
+.implication { margin-top:16px; border-left:2px solid var(--accent); padding-left:14px; }
+.implication span,.needBarrier span { color:var(--text-muted); font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+.implication p { margin:4px 0 0; color:var(--text-secondary); line-height:1.6; }
+.needBarrier { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px; }
+.needBarrier>div { display:grid; gap:6px; border-radius:var(--radius-medium); background:var(--page-background); padding:14px; }
+.needBarrier strong { line-height:1.5; }
+.linkButton { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; border-radius: var(--radius-medium); background: var(--accent); padding: var(--space-2) var(--space-4); color: var(--accent-foreground); font-weight: 600; }
+
+@media (max-width: 1040px) {
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opportunityGrid { grid-template-columns: 1fr; }
+  .fitPanel { border-top: 1px solid var(--border); border-left: 0; padding-top: var(--space-5); padding-left: 0; }
+}
+
+@media (max-width: 720px) {
+  .page { gap: var(--space-7); }
+  .pageHeader { align-items: stretch; flex-direction: column; gap: var(--space-4); }
+  .status { justify-items: start; white-space: normal; }
+  .metrics, .cardGrid, .segmentGrid, .summaryGrid, .needBarrier { grid-template-columns: 1fr; }
+  .insightActions { width: 100%; }
+  .insightActions button { width: auto; flex: 1 1 100px; }
+}

@@ -1,0 +1,157 @@
+.pageHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-7);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border);
+}
+
+.pageName {
+  margin: 0;
+  color: var(--text-primary);
+  font: 620 32px/1.25 var(--font-english), var(--font-chinese);
+  letter-spacing: -0.03em;
+}
+
+.pageDescription {
+  margin: var(--space-2) 0 0;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.progressArea {
+  width: min(100%, 340px);
+}
+
+.stepSurface {
+  width: min(100%, 880px);
+  min-height: 500px;
+  padding: var(--space-8) 0 var(--space-7);
+}
+
+.welcomeCopy {
+  max-width: 720px;
+}
+
+.title {
+  margin: 0;
+  color: var(--text-primary);
+  font: 620 clamp(38px, 5vw, 56px)/1.08 var(--font-english), var(--font-chinese);
+  letter-spacing: -0.045em;
+}
+
+.introduction {
+  max-width: 34em;
+  margin: var(--space-5) 0 0;
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-5);
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.preferenceList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.preferenceList > * {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--space-5);
+}
+
+.reviewGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.reviewGrid > :last-child {
+  grid-column: 1 / -1;
+}
+
+.summaryText {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.constraintList {
+  margin: 0;
+  padding-left: var(--space-5);
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.actions {
+  display: flex;
+  width: min(100%, 880px);
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-5);
+}
+
+.continueLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-medium);
+  background: var(--accent);
+  padding: var(--space-2) var(--space-4);
+  color: var(--accent-foreground);
+  font-weight: 600;
+}
+
+.saveStatus {
+  width: min(100%, 880px);
+  margin: var(--space-3) 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: right;
+}
+
+@media (max-width: 760px) {
+  .pageHeader {
+    align-items: stretch;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .progressArea {
+    width: 100%;
+  }
+
+  .stepSurface {
+    min-height: 0;
+    padding-top: var(--space-7);
+  }
+
+  .formGrid,
+  .preferenceList,
+  .reviewGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .reviewGrid > :last-child {
+    grid-column: auto;
+  }
+
+  .actions > * {
+    flex: 1 1 0;
+  }
+}

@@ -1,0 +1,35 @@
+.workspace { display: grid; gap: var(--space-8); }
+.pageHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-5); }
+.pageHeader h1 { margin: 0; font: 650 clamp(32px, 5vw, 48px)/1.15 var(--font-english), var(--font-chinese); }
+.pageHeader p { max-width: 52rem; margin: var(--space-3) 0 0; color: var(--text-secondary); font-size: 17px; line-height: 1.7; }
+.overviewGrid, .guideGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.overviewGrid p, .guideGrid p { margin: var(--space-2) 0 0; color: var(--text-secondary); line-height: 1.65; }
+.summaryBar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); border-block: 1px solid var(--border); padding: var(--space-4) 0; color: var(--text-secondary); line-height: 1.6; }
+.summaryBar strong { display: block; color: var(--text-primary); }
+.tags, .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.fieldGrid, .twoColumn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+.fieldGrid > :first-child { grid-column: 1 / -1; }
+.stack { display: grid; gap: var(--space-4); }
+.palette { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-3); }
+.swatch { min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-medium); }
+.swatchColor { height: 76px; border-bottom: 1px solid var(--border); }
+.swatch > div:last-child { padding: var(--space-3); }
+.swatch strong, .swatch code { display: block; color: var(--text-primary); }
+.swatch code { margin-top: var(--space-1); font-size: 13px; }
+.swatch p { margin: var(--space-2) 0 0; color: var(--text-secondary); font-size: 13px; line-height: 1.5; }
+.typeSample { display: grid; gap: var(--space-3); }
+.typeSample span { font-size: 28px; font-weight: 650; }
+.typeSample p { margin: 0; line-height: 1.7; }
+.typeSample em { font: italic 20px/1.5 Georgia, serif; }
+.logoPlaceholders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.logoPlaceholders div { display: grid; min-height: 120px; place-content: center; gap: var(--space-2); border: 1px dashed var(--border); padding: var(--space-3); text-align: center; }
+.logoPlaceholders small { color: var(--text-muted); }
+.logoPlaceholders strong { overflow-wrap: anywhere; }
+.linkButton { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: var(--radius-medium); padding: var(--space-2) var(--space-4); color: var(--text-primary); font-size: 15px; font-weight: 600; text-decoration: none; }
+.primaryLink { border-color: var(--accent); background: var(--accent); color: var(--accent-foreground); }
+.brandWhy { margin: var(--space-2) 0 0; color: var(--text-muted); font-size: 13px; line-height: 1.55; }
+.brandWhy strong { color: var(--text-secondary); }
+.doDont { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-4); }
+.doDont > :first-child { border-top:3px solid var(--success); }.doDont > :last-child { border-top:3px solid var(--danger); }
+@media (max-width: 1000px) { .overviewGrid, .guideGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .workspace { gap: var(--space-7); } .pageHeader, .summaryBar { grid-template-columns: 1fr; flex-direction: column; } .overviewGrid, .guideGrid, .fieldGrid, .twoColumn, .logoPlaceholders, .doDont { grid-template-columns: 1fr; } .fieldGrid > :first-child { grid-column: auto; } .actions > * { width: 100%; } }

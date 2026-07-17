@@ -1,0 +1,40 @@
+.workspace { gap: 48px; }
+.pageHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.pageHeader h1 { margin: 0 0 12px; font-size: 32px; line-height: 1.25; }
+.pageHeader p { max-width: 760px; margin: 0; color: var(--color-text-secondary); font-size: 17px; line-height: 1.7; }
+.metricGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.priceCards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.summaryGrid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); gap: 20px; }
+.formGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.twoColumn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.twoFields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.channelGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.planGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.stack { display: grid; gap: 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.muted { color: var(--color-text-secondary); }
+.checkList { display: grid; gap: 10px; margin-top: 20px; }
+.checkList > div { display: flex; align-items: center; gap: 10px; }
+.metaRow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding: 16px 0; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); color: var(--color-text-secondary); }
+.metaRow strong { margin-right: 8px; color: var(--color-text); }
+.readinessFooter { display: grid; grid-template-columns: minmax(240px, .7fr) minmax(0, 1.3fr); gap: 24px; align-items: start; }
+.readinessFooter p { margin-bottom: 0; color: var(--color-text-secondary); }
+.actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
+.linkButton { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 0 18px; border-radius: 8px; background: var(--color-primary); color: #fff; font-weight: 600; text-decoration: none; }
+
+@media (max-width: 1050px) {
+  .metricGrid, .channelGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .summaryGrid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .workspace { gap: 36px; }
+  .pageHeader { flex-direction: column; }
+  .metricGrid, .priceCards, .formGrid, .twoColumn, .planGrid, .channelGrid, .readinessFooter { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .twoFields { grid-template-columns: 1fr; }
+  .actions { justify-content: stretch; }
+  .actions > * { width: 100%; }
+}

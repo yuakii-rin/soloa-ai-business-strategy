@@ -1,0 +1,130 @@
+import type { Project } from "@/types/project";
+
+export const demoProject = {
+  version: 1,
+  id: "demo-crochet-studio",
+  name: "小线团工作室",
+  createdAt: "2026-07-16T09:00:00.000Z",
+  updatedAt: "2026-07-16T09:00:00.000Z",
+  stage: "path",
+  founder: {
+    name: "Lin",
+    experience: "有两年钩织经验，曾为朋友制作小型家居用品。",
+    skills: ["Crochet", "Product photography", "Customer communication"],
+    weeklyHours: 12,
+    budget: 1500,
+    currency: "CNY",
+    revenueGoal: 5000,
+    targetMarket: "注重手作质感的城市年轻消费者",
+    preferences: {
+      showFace: false,
+      inventory: true,
+      oneToOneService: false,
+      contentCreation: true,
+      digitalProducts: true,
+      internationalMarket: false,
+    },
+  },
+  businessIdea: {
+    summary: "销售简洁耐用的钩织杯垫，并逐步测试数字图解。",
+    category: "Handmade home goods",
+    problem: "大众家居小物缺少手作质感，定制产品通常价格较高。",
+    solution: "用少量标准款降低制作复杂度，同时保留手工特色。",
+  },
+  goals: {
+    primary: "验证一组钩织杯垫是否有稳定付费需求",
+    timeframe: "30 days",
+    priority: "Validate demand",
+  },
+  constraints: {
+    time: ["每周最多投入 12 小时"],
+    budget: ["首轮测试预算不超过 1,500 元"],
+    operations: ["避免大量备货", "暂不提供复杂定制"],
+  },
+  market: {
+    overview: "手作家居用品有明确审美需求，但需要控制人工成本。",
+    customerSegments: [
+      {
+        name: "租房布置爱好者",
+        needs: ["小成本改善居住氛围"],
+        painPoints: ["批量产品缺少个性", "定制产品价格偏高"],
+        buyingMotivation: ["实用", "适合送礼", "手作质感"],
+      },
+    ],
+    competitors: [
+      {
+        name: "本地手作市集卖家",
+        type: "Direct",
+        pricing: "每组 60–120 元",
+        positioning: "小批量手工家居用品",
+        strengths: ["线下体验直观"],
+        weaknesses: ["款式与供应不稳定"],
+      },
+    ],
+    opportunities: [
+      {
+        title: "标准化小套装",
+        description: "用有限配色和固定规格降低制作时间。",
+        evidence: ["适合低预算、小批量测试"],
+        risk: "人工成本仍可能压缩利润。",
+        confidence: "medium",
+      },
+    ],
+    risks: ["制作时间限制销量", "用户对价格较敏感"],
+    confidence: "medium",
+  },
+  path: {
+    type: "handmade-products",
+    scores: {
+      Demand: 6,
+      StartupCost: 8,
+      TimeRequired: 4,
+      ProfitPotential: 6,
+      Scalability: 3,
+      FounderFit: 9,
+      SpeedToTest: 8,
+      OperationalComplexity: 6,
+      Risk: 5,
+    },
+    recommendation: "先以两款标准化杯垫套装测试需求。",
+    pricing: "每组 79–99 元",
+    validationQuestions: ["目标用户是否愿意为稳定品质支付 79 元以上？"],
+  },
+  brand: {
+    foundation: {
+      positioning: "为日常空间提供克制、实用的手作温度。",
+      audience: "希望用小物改善居住体验的年轻消费者",
+      promise: "小批量制作，保持稳定品质。",
+      personality: ["Calm", "Warm", "Practical"],
+      tone: ["清楚", "真诚", "不过度包装"],
+    },
+    messaging: {
+      story: "从一团线开始，为普通日常增加可以触摸的细节。",
+      valueProposition: "兼顾实用、手作质感与可负担价格。",
+      tagline: "Made for quiet moments.",
+      keywords: ["handmade", "calm", "everyday"],
+      avoidWords: ["奢华", "完美", "限量传奇"],
+    },
+    visualDirection: {
+      colorDirection: "自然米白、苔绿色和深炭色",
+      typography: "清晰的无衬线字体",
+      logoDirection: "简洁文字标识",
+      photography: "自然光下的真实家居场景",
+      layout: "留白充足，突出材质细节",
+    },
+  },
+  launch: {
+    plan: {
+      offer: "两款配色的四件钩织杯垫套装",
+      pricing: "79–99 元",
+      channels: ["微信熟人测试", "本地手作市集"],
+      timeline: ["Week 1: 样品", "Week 2: 反馈", "Week 3: 预售", "Week 4: 复盘"],
+    },
+    validation: {
+      successMetrics: ["获得 10 个有效咨询", "完成 3 笔原价订单"],
+      continueCriteria: ["至少 3 位用户愿意按目标价格购买"],
+      adjustCriteria: ["有兴趣但价格阻力明显"],
+      stopCriteria: ["完成两轮展示后仍无有效咨询"],
+    },
+  },
+} satisfies Project;
