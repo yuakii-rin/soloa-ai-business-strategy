@@ -10,7 +10,7 @@ import { CHANNEL_COMPARISONS, createDemoLaunchDraft, MODEL_LABELS } from "./laun
 import { getLaunchReadiness, readLaunchContext, saveLaunchDraft } from "./launch-storage";
 import type { ChannelsDraft, FirstOfferDraft, LaunchDraft, PricingDraft, ValidationDraft } from "./launch-types";
 import styles from "./launch.module.css";
-import { ExpandableDetails, KeyTakeaways, ScoreGrid } from "@/components/visual-synthesis";
+import { ExpandableDetails, InsightSummary, KeyTakeaways, ScoreGrid } from "@/components/visual-synthesis";
 
 const channelOptions = CHANNEL_COMPARISONS.map(({ name }) => ({ label: name, value: name }));
 const offerTypes = Object.entries(MODEL_LABELS).map(([value, label]) => ({ value, label }));
@@ -96,9 +96,11 @@ export function LaunchWorkspace() {
   return (
     <PageContainer className={styles.workspace}>
       <header className={styles.pageHeader}>
-        <div><h1>Launch</h1><p>把已确认的商业路径与品牌基础，收敛成一个低成本、可执行、可验证的第一次市场测试。这里只规划首次上线，不承担长期运营。</p></div>
+        <div><span className={styles.eyebrow}>Launch · First market test</span><h1>{activeDraft.firstOffer.offerName || "Build the smallest credible launch."}</h1><p>把已确认的商业路径与品牌基础，收敛成一个低成本、可执行、可验证的第一次市场测试。</p></div>
         <Badge variant={readiness.readyToLaunch ? "success" : readiness.canConfirm ? "info" : "warning"}>{readiness.readyToLaunch ? "Ready to Launch" : readiness.canConfirm ? "Ready for Decision" : "In Progress"}</Badge>
       </header>
+
+      <InsightSummary label="Launch decision" finding={activeDraft.firstOffer.coreValue} status={<Badge variant={readiness.readyToLaunch ? "success" : "warning"}>{readiness.completed}/6 ready</Badge>}><dl className={styles.decisionFacts}><div><dt>First Offer</dt><dd>{activeDraft.firstOffer.offerName}</dd></div><div><dt>Largest Risk</dt><dd>{mainRisk || activeDraft.channels.mainRisk}</dd></div><div><dt>Next Action</dt><dd>{activeDraft.validation.nextDecision}</dd></div></dl></InsightSummary>
 
       <InfoBox title="Local first">所有编辑仅保存在当前浏览器。清除浏览器数据可能导致 Launch 计划丢失。</InfoBox>
 

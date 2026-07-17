@@ -3,15 +3,15 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-7);
-  padding-bottom: var(--space-6);
-  border-bottom: 1px solid var(--border);
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-strong);
 }
 
 .pageName {
   margin: 0;
   color: var(--text-primary);
-  font: 620 32px/1.25 var(--font-english), var(--font-chinese);
-  letter-spacing: -0.03em;
+  font: 680 18px/1.25 var(--font-english), var(--font-chinese);
+  letter-spacing: -0.02em;
 }
 
 .pageDescription {
@@ -21,25 +21,21 @@
   line-height: 1.7;
 }
 
-.progressArea {
-  width: min(100%, 340px);
-}
+.progressArea { width:min(100%,400px); border:1px solid var(--border-strong); border-radius:16px; background:var(--surface-background); padding:15px 18px; }
 
 .stepSurface {
-  width: min(100%, 880px);
+  width: min(100%, 1040px);
   min-height: 500px;
-  padding: var(--space-8) 0 var(--space-7);
+  padding: clamp(64px,8vw,112px) 0 72px;
 }
 
-.welcomeCopy {
-  max-width: 720px;
-}
+.welcomeCopy { max-width:920px; }
 
 .title {
   margin: 0;
   color: var(--text-primary);
-  font: 620 clamp(38px, 5vw, 56px)/1.08 var(--font-english), var(--font-chinese);
-  letter-spacing: -0.045em;
+  font: 680 var(--display-l)/.98 var(--font-english), var(--font-chinese);
+  letter-spacing: -0.06em;
 }
 
 .introduction {
@@ -53,7 +49,9 @@
 .formGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-6) var(--space-5);
+  gap: 34px 28px;
+  border-top:1px solid var(--border-strong);
+  padding-top:32px;
 }
 
 .fullWidth {
@@ -74,8 +72,9 @@
 .reviewGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-5);
+  gap: 20px;
 }
+.reviewGrid > :first-child{grid-row:span 2;min-height:320px;background:var(--accent-soft)}
 
 .reviewGrid > :last-child {
   grid-column: 1 / -1;
@@ -98,10 +97,10 @@
 
 .actions {
   display: flex;
-  width: min(100%, 880px);
+  width: min(100%, 1040px);
   justify-content: space-between;
   gap: var(--space-4);
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-strong);
   padding-top: var(--space-5);
 }
 

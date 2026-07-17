@@ -61,24 +61,20 @@ export function ExploreWorkspace() {
   return (
     <PageContainer className={styles.page}>
       <header className={styles.pageHeader}>
-        <div><h1>Explore</h1><p>把有限的市场资料整理成可检验的判断，聚焦机会、限制与仍缺少的证据。</p></div>
+        <div><span className={styles.eyebrow}>Explore · Market judgment</span><h1>{exploreSummary.worthResearching}</h1><p>把有限的市场资料整理成可检验的判断，聚焦机会、限制与仍缺少的证据。</p></div>
         <div className={styles.status}><Badge variant="warning">Analysis in review</Badge><span>Last updated · {new Date(project.updatedAt).toLocaleDateString("zh-CN")}</span></div>
       </header>
 
       <Section>
-        <SectionHeader title="Overview" description="当前分析上下文来自 Home，结论来自本地 Demo Data，不调用搜索或 AI。" />
+        <InsightSummary finding={exploreSummary.primaryOpportunity} label="Explore verdict" status={<Badge variant="info">Worth Researching</Badge>}>
+          <dl className={styles.summaryGrid}><div><dt>Primary Constraint</dt><dd>{exploreSummary.primaryConstraint}</dd></div><div><dt>Next Action</dt><dd>优先验证最高 Founder Fit 机会的真实购买信号。</dd></div></dl>
+        </InsightSummary>
+        <SectionHeader title="Context" description="当前分析上下文来自 Home；结论来自本地 Demo Data，不调用搜索或 AI。" />
         <div className={styles.metrics}>
-          <MetricCard title="Business Idea" value={project.businessIdea.summary} />
-          <MetricCard title="Target Market" value={project.founder.targetMarket} />
           <MetricCard title="Budget" value={`${project.founder.currency} ${project.founder.budget.toLocaleString()}`} />
           <MetricCard title="Weekly Hours" value={`${project.founder.weeklyHours}h`} />
         </div>
-        <InsightSummary finding={exploreSummary.worthResearching} status={<Badge variant="info">Worth Researching</Badge>}>
-          <dl className={styles.summaryGrid}>
-            <div><dt>Primary Opportunity</dt><dd>{exploreSummary.primaryOpportunity}</dd></div>
-            <div><dt>Primary Constraint</dt><dd>{exploreSummary.primaryConstraint}</dd></div>
-          </dl>
-        </InsightSummary>
+        <p className={styles.contextLine}><strong>{project.businessIdea.summary}</strong> · {project.founder.targetMarket}</p>
       </Section>
 
       <Section>

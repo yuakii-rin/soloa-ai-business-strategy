@@ -19,7 +19,7 @@ import {
   readPathSettings, readSavedOpportunityCount, savePathSettings, type PathSettings,
 } from "./path-storage";
 import styles from "./path.module.css";
-import { ExpandableDetails, ScoreGrid } from "@/components/visual-synthesis";
+import { ExpandableDetails, InsightSummary, ScoreGrid } from "@/components/visual-synthesis";
 
 const SCORE_DIMENSIONS: readonly (keyof BusinessModelScores)[] = ["Demand", "StartupCost", "TimeRequired", "ProfitPotential", "Scalability", "FounderFit", "SpeedToTest", "OperationalComplexity", "Risk"];
 const SHORT_LABELS: Record<keyof BusinessModelScores, string> = { Demand: "Demand", StartupCost: "Cost", TimeRequired: "Time", ProfitPotential: "Profit", Scalability: "Scalability", FounderFit: "Founder Fit", SpeedToTest: "Speed", OperationalComplexity: "Complexity", Risk: "Risk" };
@@ -96,7 +96,9 @@ export function PathWorkspace() {
   const completedValidations = Object.values(settings.validationStatus).filter(Boolean).length;
 
   return <PageContainer className={styles.workspace}>
-    <header className={styles.header}><h1 className={styles.title}>Path</h1><p className={styles.lead}>比较不同商业模式如何匹配市场机会与个人条件，理解适合原因、主要风险和下一步验证，再由你确认当前阶段的创业路径。</p><ProgressIndicator current={settings.confirmed ? 6 : settings.selectedPath ? 5 : 4} total={6} label="Path progress" /></header>
+    <header className={styles.header}><span className={styles.eyebrow}>Path · Business model decision</span><h1 className={styles.title}>{MODEL_LABELS[recommendation.bestFit.type]} is the best fit.</h1><p className={styles.lead}>比较不同商业模式如何匹配市场机会与个人条件，理解适合原因、主要风险和下一步验证，再由你确认当前阶段的创业路径。</p><ProgressIndicator current={settings.confirmed ? 6 : settings.selectedPath ? 5 : 4} total={6} label="Path progress" /></header>
+
+    <InsightSummary label="Recommended path" finding={MODEL_LABELS[recommendation.bestFit.type]} status={<Badge variant="success">Best Fit · {recommendation.bestFit.overallScore}/10</Badge>}><dl className={styles.heroFacts}><div><dt>Why</dt><dd>{MODEL_GUIDANCE[recommendation.bestFit.type].why}</dd></div><div><dt>Main Risk</dt><dd>{MODEL_GUIDANCE[recommendation.bestFit.type].risk}</dd></div><div><dt>Low-Cost Test</dt><dd>{MODEL_GUIDANCE[recommendation.bestFit.type].lowCostTest}</dd></div></dl></InsightSummary>
 
     <Section><SectionHeader title="Overview" description="当前推荐基于 Home 保存的 Founder Profile、实际资源、目标与工作偏好，以及 Explore 中保存的市场机会。" />
       {!exploreReady ? <InfoBox title="Explore 数据尚未完成" variant="warning">你仍可以查看 Demo Comparison。请先完成至少一项 Save、Question 或 Dismiss，再确认商业路径。 <Link href="/explore"><strong>Go to Explore</strong></Link></InfoBox> : null}

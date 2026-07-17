@@ -10,6 +10,8 @@ function isActiveRoute(pathname: string, href: string) {
 
 export function MobileNavigation() {
   const pathname = usePathname();
+  const activeIndex = Math.max(0, navigationItems.findIndex((item) => isActiveRoute(pathname, item.href)));
+  const activeItem = navigationItems[activeIndex];
 
   return (
     <header className="mobile-header">
@@ -17,23 +19,19 @@ export function MobileNavigation() {
         <Link className="wordmark" href="/" aria-label="Soloa home">
           Soloa
         </Link>
+        <details className="mobile-module-menu">
+          <summary aria-label={`Current module: ${activeItem.label}. Open module navigation`}>
+            <span><small>Current module</small>{activeItem.label}</span>
+            <strong>{activeIndex + 1} / {navigationItems.length}</strong>
+          </summary>
+          <nav className="mobile-module-sheet" aria-label="Main modules">
+            {navigationItems.map((item, index) => {
+              const isActive = isActiveRoute(pathname, item.href);
+              return <Link href={item.href} aria-current={isActive ? "page" : undefined} key={item.href}><span>{String(index + 1).padStart(2, "0")}</span><strong>{item.label}</strong>{isActive ? <small>Current</small> : null}</Link>;
+            })}
+          </nav>
+        </details>
       </div>
-      <nav className="mobile-nav" aria-label="Main modules">
-        {navigationItems.map((item) => {
-          const isActive = isActiveRoute(pathname, item.href);
-
-          return (
-            <Link
-              className="nav-link"
-              href={item.href}
-              aria-current={isActive ? "page" : undefined}
-              key={item.href}
-            >
-              {item.label}
-            </Link>
-          );
-        })}
-      </nav>
     </header>
   );
 }

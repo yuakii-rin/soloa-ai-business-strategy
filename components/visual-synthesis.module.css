@@ -1,0 +1,22 @@
+.insight { border:1px solid var(--border-strong); border-radius:30px; background:var(--surface-background); padding:clamp(30px,4vw,56px); }
+.insightHead { display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--text-muted); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.finding { max-width:18em; margin-top:18px; color:var(--text-primary); font-size:clamp(34px,5vw,64px); font-weight:680; line-height:1.02; letter-spacing:-.055em; }
+.explanation { margin-top:10px; color:var(--text-secondary); line-height:1.65; }
+.details { border-top:1px solid var(--border); padding:14px 0 0; }
+.details summary { display:flex; min-height:40px; align-items:center; justify-content:space-between; gap:16px; cursor:pointer; color:var(--text-primary); font-weight:620; }
+.details summary::-webkit-details-marker { display:none; }
+.details[open] summary span { transform:rotate(45deg); }
+.detailBody { padding:12px 0 2px; color:var(--text-secondary); line-height:1.65; }
+.scoreGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; }
+.scoreItem { display:grid; gap:7px; border-top:3px solid var(--text-primary); padding:16px 0; background:transparent; }
+.scoreItem span,.scoreItem small { color:var(--text-muted); font-size:12px; }
+.scoreItem strong { font-size:clamp(22px,2.4vw,32px); line-height:1.1; letter-spacing:-.035em; }
+.takeaways { display:grid; gap:10px; }
+.takeaway { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:start; gap:14px; border-bottom:1px solid var(--border); padding:14px 0; color:var(--text-secondary); line-height:1.55; }
+.matrix { position:relative; min-height:380px; overflow:hidden; border:1px solid var(--border-strong); border-radius:24px; background:var(--surface-background); }
+.matrix::before,.matrix::after{position:absolute;background:var(--border);content:"";pointer-events:none}.matrix::before{inset:0 auto 0 50%;width:1px}.matrix::after{inset:50% 0 auto;height:1px}
+.axisY,.axisX { position:absolute; color:var(--text-muted); font-size:12px; font-weight:650; }
+.axisY { top:-24px; left:0; }.axisX { right:0; bottom:-26px; }
+.matrixItem { position:absolute; width:min(180px,34%); transform:translate(-50%,50%); border:1px solid var(--border-strong); border-radius:14px; background:var(--surface-background); padding:12px; font-size:12px; }
+.matrixItem strong { display:block; margin-bottom:5px; font-size:13px; }
+@media(max-width:600px){.matrix{min-height:420px}.matrixItem{width:42%;transform:translate(-50%,50%)}.takeaway{grid-template-columns:1fr}.finding{font-size:20px}}
