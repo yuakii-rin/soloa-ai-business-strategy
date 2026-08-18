@@ -12,8 +12,9 @@ type AppShellProps = {
 export function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
   if (pathname === "/report") return <>{children}</>;
+  const isHome = pathname === "/";
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${isHome ? "app-shell--home" : "app-shell--editorial"}`}>
       <Sidebar />
       <MobileNavigation />
       <div className="workspace">

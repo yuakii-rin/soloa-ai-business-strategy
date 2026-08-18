@@ -2,38 +2,52 @@
 
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
-import { Badge, ComparisonTable, ProgressIndicator, ScoreBar } from "@/components/ui";
-import { ExpandableDetails, KeyTakeaways, ScoreGrid } from "@/components/visual-synthesis";
+import { Badge, ProgressIndicator } from "@/components/ui";
 import { MODEL_LABELS } from "@/features/launch/launch-data";
-import type { BusinessModelScores } from "@/types/project";
 import { readReportData, type ReportData } from "./report-storage";
 import styles from "./report.module.css";
 
-const dimensions: Array<keyof BusinessModelScores> = ["Demand", "StartupCost", "TimeRequired", "ProfitPotential", "Scalability", "FounderFit", "SpeedToTest", "OperationalComplexity", "Risk"];
-const missing = <p className={styles.missing}>本章节尚未完成。请返回对应模块补充并保存数据。</p>;
-function ReportSection({ number, title, children }: { number: string; title: string; children: React.ReactNode }) { return <section className={styles.section}><header><span>{number}</span><h2>{title}</h2></header>{children}</section>; }
+function Chapter({ number, title, children }: { number: string; title: string; children: React.ReactNode }) {
+  return <section className={styles.section}><header><span>{number}</span><h2>{title}</h2></header>{children}</section>;
+}
 
 export function ReportWorkspace() {
   const data = useSyncExternalStore<ReportData | null>(() => () => undefined, readReportData, () => null);
   if (!data) return <main className={styles.report}><p>正在整理项目报告…</p></main>;
+
   const { project, path, brand, launch } = data;
   const date = new Intl.DateTimeFormat("zh-CN", { dateStyle: "long" }).format(new Date());
   const completed = [project, project?.market.opportunities.length, path?.confirmed, brand?.ready, launch].filter(Boolean).length;
+  const customer = project?.market.customerSegments[0];
+  const opportunity = project?.market.opportunities[0];
   const selectedPath = project?.path?.type ? MODEL_LABELS[project.path.type] : "尚未选择";
-  const channelRows = launch ? [launch.channels.primaryChannel, launch.channels.secondaryChannel, launch.channels.contentChannel, launch.channels.salesChannel].filter(Boolean).map((name, index) => ({ id: `${name}-${index}`, cells: { role: ["Primary", "Secondary", "Content", "Sales"][index], channel: name, fit: index === 0 ? launch.channels.whyItFits : "辅助首轮触达与反馈" } })) : [];
+
   return <main className={styles.report}>
     <div className={styles.toolbar}><Link href="/launch">← Back to Launch</Link><button type="button" onClick={() => window.print()}>Print / Save as PDF</button></div>
-    <section className={styles.cover}><div className={styles.wordmark}>Soloa</div><div><p className={styles.subtitle}>Strategy Report · Brand Launch Brief · Founder Decision Document</p><h1>{project?.name || "未命名项目"}</h1><p className={styles.idea}>{project?.businessIdea.summary || "Business Idea 尚未填写"}</p></div><dl><div><dt>Founder</dt><dd>{project?.founder.name || "未填写"}</dd></div><div><dt>Generated</dt><dd>{date}</dd></div><div><dt>Status</dt><dd>{launch?.validation.decision === "ready" ? "Ready to Launch" : "Working Draft"}</dd></div></dl></section>
-    <ReportSection number="01" title="Founder Snapshot">{project ? <><ScoreGrid items={[{ label:"Weekly Capacity",value:`${project.founder.weeklyHours}h`},{label:"Launch Budget",value:`${project.founder.currency} ${project.founder.budget.toLocaleString()}`},{label:"Revenue Goal",value:`${project.founder.currency} ${project.founder.revenueGoal.toLocaleString()}`},{label:"Target Market",value:project.founder.targetMarket}]} /><KeyTakeaways items={[{label:"Strengths",value:project.founder.skills.join(" · "),tone:"success"},{label:"Priority",value:project.goals.primary,tone:"info"},{label:"Constraint",value:[...project.constraints.time,...project.constraints.budget,...project.constraints.operations].join("；") || "尚未记录",tone:"warning"}]} /></> : missing}</ReportSection>
-    <ReportSection number="02" title="Business Opportunity">{project ? <div className={styles.feature}><Badge variant="success">Key Finding</Badge><h3>{project.market.opportunities[0]?.title || project.businessIdea.solution}</h3><p>{project.market.opportunities[0]?.description || "Opportunity 尚未保存。"}</p><div className={styles.next}><strong>Next test</strong><span>{project.path.validationQuestions[0] || "请在 Path 中定义验证问题。"}</span></div></div> : missing}</ReportSection>
-    <ReportSection number="03" title="Market Insights">{project ? <><div className={styles.insightGrid}><article><span>Market</span><strong>{project.market.confidence.toUpperCase()} confidence</strong><p>{project.market.overview}</p></article><article><span>Customer</span><strong>{project.market.customerSegments[0]?.name || "未定义"}</strong><p>{project.market.customerSegments[0]?.needs[0] || "Needs 尚未保存"}</p></article><article><span>Competition</span><strong>{project.market.competitors.length} known alternatives</strong><p>{project.market.competitors[0]?.positioning || "Competition 尚未保存"}</p></article></div><ExpandableDetails title="Evidence appendix"><ul>{project.market.opportunities.flatMap((item) => item.evidence).map((item) => <li key={item}>{item}</li>)}</ul><p>Explore reactions recorded: {Object.keys(data.reactions).length}</p></ExpandableDetails></> : missing}</ReportSection>
-    <ReportSection number="04" title="Selected Path">{project ? <><div className={styles.pathHero}><div><Badge variant={path?.confirmed ? "success" : "warning"}>{path?.confirmed ? "Confirmed" : "Unconfirmed"}</Badge><h3>{selectedPath}</h3><p>{project.path.recommendation}</p></div><strong>{project.path.scores.FounderFit}/10<small>Founder Fit</small></strong></div><div className={styles.scoreBars}>{dimensions.map((item) => <ScoreBar key={item} label={item} value={project.path.scores[item]} />)}</div>{path?.alternativePath ? <p className={styles.inlineNote}><strong>Alternative</strong> {MODEL_LABELS[path.alternativePath]}</p> : null}</> : missing}</ReportSection>
-    <ReportSection number="05" title="Brand Foundation">{brand ? <><div className={styles.brandFoundation}><div><span>Brand</span><h3>{brand.foundation.brandName}</h3><p>{brand.messaging.selectedTagline}</p></div><div><span>Positioning</span><p>{brand.foundation.positioning}</p></div><div><span>Promise</span><p>{brand.foundation.brandPromise}</p></div></div><div className={styles.palette}>{brand.visualDirection.colors.map((color) => <div key={color.hex}><i style={{ backgroundColor: color.hex }} /><strong>{color.name}</strong><code>{color.hex}</code><span>{color.usage}</span></div>)}</div><KeyTakeaways items={[{label:"Use",value:brand.messaging.wordsToUse,tone:"success"},{label:"Avoid",value:brand.messaging.wordsToAvoid,tone:"warning"}]} /></> : missing}</ReportSection>
-    <ReportSection number="06" title="First Offer">{launch ? <><div className={styles.feature}><Badge variant="info">Minimum Viable Offer</Badge><h3>{launch.firstOffer.offerName}</h3><p>{launch.firstOffer.coreValue}</p></div><ScoreGrid items={[{label:"Buyer",value:launch.firstOffer.targetCustomer},{label:"Format",value:launch.firstOffer.offerType},{label:"Delivery",value:launch.firstOffer.deliveryMethod},{label:"Weekly Load",value:launch.firstOffer.estimatedWeeklyDeliveryTime}]} /><ExpandableDetails title="Scope boundary"><p><strong>Included:</strong> {launch.firstOffer.included}</p><p><strong>Excluded:</strong> {launch.firstOffer.excluded}</p></ExpandableDetails></> : missing}</ReportSection>
-    <ReportSection number="07" title="Pricing & Channels">{launch ? <><ScoreGrid items={[{label:"Recommended",value:launch.pricing.recommendedRange},{label:"Minimum",value:`${launch.pricing.currency} ${launch.pricing.minimumViablePrice}`},{label:"Estimated Cost",value:launch.pricing.estimatedTotalCost},{label:"Margin",value:launch.pricing.marginEstimate}]} />{channelRows.length ? <ComparisonTable title="Channel Roles" columns={[{key:"role",title:"Role"},{key:"channel",title:"Channel"},{key:"fit",title:"Why it fits"}]} rows={channelRows} /> : missing}</> : missing}</ReportSection>
-    <ReportSection number="08" title="30-Day Launch Plan">{launch ? <div className={styles.timeline}>{launch.plan.map((week) => <article key={week.id}><span>{week.title}</span><div><Badge variant={week.completed ? "success" : "neutral"}>{week.phase}</Badge><h3>{week.goal}</h3><p>{week.expectedOutput}</p><small>{week.timeEstimate} · {week.costEstimate}</small></div></article>)}</div> : missing}</ReportSection>
-    <ReportSection number="09" title="Risks & Validation">{launch ? <><KeyTakeaways items={[{label:"Continue",value:launch.validation.successSignal,tone:"success"},{label:"Adjust",value:launch.validation.adjustSignal,tone:"warning"},{label:"Stop",value:launch.validation.stopSignal,tone:"neutral"}]} /><ExpandableDetails title="Assumptions & validation appendix"><p>{launch.validation.keyAssumptions}</p><ul>{launch.validation.validationQuestions.map((item) => <li key={item}>{item}</li>)}</ul></ExpandableDetails></> : missing}</ReportSection>
-    <ReportSection number="10" title="Next Decision"><ProgressIndicator current={completed} total={5} label="Project completion" /><div className={styles.finalDecision}><span>Decide after the first test</span><h3>{launch?.validation.nextDecision || "完成缺失章节后，再决定继续、调整或停止。"}</h3><p>{launch?.validation.reviewDate ? `Review date · ${launch.validation.reviewDate}` : "Review date 尚未设置"}</p></div></ReportSection>
-    <footer>Soloa · Local-first browser report · Generated {date}</footer>
+
+    <section className={styles.cover}>
+      <div className={styles.wordmark}>Soloa</div>
+      <div><p className={styles.subtitle}>Editorial Strategy Report · Executive Summary</p><h1>{project?.name || "未命名项目"}</h1><p className={styles.idea}>{project?.businessIdea.summary || "Business Idea 尚未填写"}</p><div className={styles.executiveCallout}><span>Recommended Direction</span><strong>{selectedPath}</strong><p>{project?.path.recommendation || "完成 Path 后生成推荐方向。"}</p></div></div>
+      <dl><div><dt>Founder</dt><dd>{project?.founder.name || "未填写"}</dd></div><div><dt>Generated</dt><dd>{date}</dd></div><div><dt>Readiness</dt><dd>{completed}/5</dd></div></dl>
+    </section>
+
+    <Chapter number="01" title="Key Findings">
+      <div className={styles.decisionBrief}><div><dt>Opportunity</dt><dd>{opportunity?.title || project?.businessIdea.solution}</dd></div><div><dt>Priority Customer</dt><dd>{customer?.name || project?.founder.targetMarket}</dd></div><div><dt>Strongest Evidence</dt><dd>{opportunity?.evidence.join("；") || project?.market.overview}</dd></div><div><dt>Main Risk</dt><dd>{opportunity?.risk || project?.market.risks[0]}</dd></div></div>
+      <div className={styles.factGrid}><div><span>Founder Capacity</span><strong>{project?.founder.weeklyHours || 0}h / week</strong></div><div><span>Budget</span><strong>{project?.founder.currency} {project?.founder.budget.toLocaleString()}</strong></div><div><span>Customer Need</span><strong>{customer?.needs[0] || "待验证"}</strong></div><div><span>Confidence</span><strong>{project?.market.confidence || "low"}</strong></div></div>
+    </Chapter>
+
+    <Chapter number="02" title="Recommended Direction">
+      <div className={styles.pathHero}><div><Badge variant={path?.confirmed ? "success" : "warning"}>{path?.confirmed ? "Confirmed" : "Direction"}</Badge><h3>{selectedPath}</h3><p>{project?.path.recommendation}</p></div><strong>{project?.path.scores.FounderFit || 0}/10<small>Founder Fit</small></strong></div>
+      <div className={styles.brandFoundation}><div><span>Brand Direction</span><h3>{brand?.foundation.brandName || project?.name}</h3><p>{brand?.foundation.positioning || project?.brand.foundation.positioning}</p></div><div><span>Promise</span><p>{brand?.foundation.brandPromise || project?.brand.foundation.promise}</p></div><div><span>First Offer</span><p>{launch?.firstOffer.offerName || project?.launch.plan.offer}</p></div></div>
+    </Chapter>
+
+    <Chapter number="03" title="Action Plan">
+      <div className={styles.feature}><Badge variant="info">First Move</Badge><h3>{launch?.firstOffer.offerName || "完成 First Offer"}</h3><p>{launch?.firstOffer.coreValue || project?.path.validationQuestions[0]}</p></div>
+      {launch ? <div className={styles.timeline}>{launch.plan.map((week) => <article key={week.id}><span>{week.title}</span><div><Badge variant={week.completed ? "success" : "neutral"}>{week.phase}</Badge><h3>{week.goal}</h3><p>{week.expectedOutput}</p><small>{week.timeEstimate} · {week.costEstimate}</small></div></article>)}</div> : <p className={styles.missing}>Launch Plan 尚未完成。</p>}
+      <div className={styles.finalDecision}><span>Next Decision</span><h3>{launch?.validation.nextDecision || "完成首次验证后，决定继续、调整或停止。"}</h3><ProgressIndicator current={completed} total={5} label="Project completion" /></div>
+    </Chapter>
+
+    <section className={styles.appendix}><details><summary><span>04</span><strong>Appendix</strong><small>Evidence, trade-offs & validation details</small><b>＋</b></summary><div className={styles.appendixBody}><div><h3>Evidence</h3><p>{opportunity?.evidence.join("；") || project?.market.overview}</p></div><div><h3>Trade-off</h3><p>{opportunity?.risk || project?.market.risks.join("；")}</p></div><div><h3>Validation</h3><p>{launch?.validation.keyAssumptions || project?.path.validationQuestions.join("；")}</p></div><div><h3>Pricing & Channels</h3><p>{launch ? `${launch.pricing.recommendedRange} · ${launch.channels.primaryChannel}` : project?.path.pricing}</p></div></div></details></section>
+    <footer>Soloa · Editorial Strategy Report · Generated {date}</footer>
   </main>;
 }

@@ -14,13 +14,13 @@ const MODEL_LABELS: Record<Project["path"]["type"], string> = {
 export { MODEL_LABELS };
 
 export const CHANNEL_COMPARISONS: ChannelComparison[] = [
-  { name: "小红书", fit: "适合用真实场景和细节触达中文生活方式用户。", cost: "Low", time: "Medium", risk: "需要稳定、真实的内容表达。" },
-  { name: "Instagram", fit: "适合视觉明确且面向国际用户的产品或作品。", cost: "Low", time: "Medium", risk: "冷启动反馈较慢。" },
-  { name: "YouTube", fit: "适合需要演示过程、教学或建立长期信任的方向。", cost: "Low–Medium", time: "High", risk: "首轮测试制作负担偏高。" },
-  { name: "Etsy", fit: "适合标准化手作或数字产品的国际交易测试。", cost: "Medium", time: "Medium", risk: "平台竞争与费用需要验证。" },
-  { name: "Shopify", fit: "适合已有稳定流量后控制品牌和交易体验。", cost: "Medium", time: "Medium", risk: "首轮测试需要自行获取流量。" },
-  { name: "Independent Website", fit: "适合作为可信信息页，不适合单独承担早期获客。", cost: "Medium", time: "Medium", risk: "搭建工作可能早于需求验证。" },
-  { name: "Direct Sales", fit: "适合快速获得对价格、价值和交付的直接反馈。", cost: "Low", time: "Low–Medium", risk: "样本较小且依赖主动沟通。" },
+  { name: "小红书", fit: "真实场景和细节适合触达中文生活方式用户。", cost: "Low", time: "Medium", risk: "需要持续、真实的内容表达。", notYetReason: "若无法每周稳定发布，暂不作为唯一获客渠道。" },
+  { name: "Instagram", fit: "视觉明确、面向国际用户时更合适。", cost: "Low", time: "Medium", risk: "冷启动反馈较慢。", notYetReason: "当前不做国际市场时无需优先投入。" },
+  { name: "YouTube", fit: "适合演示过程、教学和长期信任建立。", cost: "Low–Medium", time: "High", risk: "首轮测试制作负担偏高。", notYetReason: "30 天验证期内，视频制作成本高于反馈速度。" },
+  { name: "Etsy", fit: "适合标准化手作或数字产品的国际交易测试。", cost: "Medium", time: "Medium", risk: "平台竞争与费用需要验证。", notYetReason: "产品和跨境交付尚未标准化前不优先。" },
+  { name: "Shopify", fit: "已有稳定流量后可控制品牌和交易体验。", cost: "Medium", time: "Medium", risk: "需要自行获取流量。", notYetReason: "首轮需求未验证，不值得先承担建站与维护。" },
+  { name: "Independent Website", fit: "适合作为可信信息页，而非早期单独获客。", cost: "Medium", time: "Medium", risk: "搭建工作可能早于需求验证。", notYetReason: "没有稳定流量时，只保留轻量信息页即可。" },
+  { name: "Direct Sales", fit: "能快速获得价格、价值和交付的直接反馈。", cost: "Low", time: "Low–Medium", risk: "样本较小且依赖主动沟通。", notYetReason: "若无法接触目标用户，再切换到内容渠道。" },
 ];
 
 function firstCustomer(project: Project) {

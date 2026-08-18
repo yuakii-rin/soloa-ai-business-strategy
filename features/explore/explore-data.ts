@@ -5,9 +5,14 @@ const sourceEvidence = demoProject.market.opportunities[0]?.evidence[0] ?? "适�
 const sourceRisk = demoProject.market.risks[0] ?? "制作时间限制销量";
 
 export const exploreSummary = {
+  opportunityVerdict: "可以进入小规模验证，但不适合立即扩充款式或备货。",
   worthResearching: "值得继续研究，但应先验证用户是否愿意为稳定品质与手作质感付费，而不是直接扩大产品线。",
+  priorityCustomer: "租房布置爱好者",
+  strongestGap: "稳定规格、克制配色、交付明确的手作小套装。",
+  founderAdvantage: "已有钩织与产品摄影能力，可用现有技能快速做出真实样品。",
   primaryOpportunity: "以标准化小套装切入，同时测试可重复销售的数字图解，减少每笔收入对手工工时的依赖。",
   primaryConstraint: "每周可用时间与人工制作效率会限制实体成品的销量上限。",
+  nextResearchQuestion: "目标用户会不会以覆盖真实工时的价格购买标准化套装？",
 };
 
 export const marketFindings = [
@@ -18,6 +23,7 @@ export const marketFindings = [
     finding: sourceOverview,
     evidence: "Demo Project 将品类定义为 Handmade home goods，并记录用户关注实用、送礼与手作质感。",
     implication: "需求不是来自单纯的装饰冲动，而是来自对日常空间、小额改善和礼赠场景的组合需求。",
+    comparedWith: "相比泛家居装饰，具体的租房改善与轻礼赠场景更容易形成购买理由。",
     counterpoint: "现有资料只覆盖一个演示客群，不能代表整个手作家居市场。",
     confidence: "Medium",
   },
@@ -28,6 +34,7 @@ export const marketFindings = [
     finding: "购买吸引力来自可感知的材质与故事，但复购和规模会受到制作时间影响。",
     evidence: `Demo Data 同时记录“${sourceEvidence}”与“${sourceRisk}”。`,
     implication: "首轮应缩小款式和配色，让价值表达聚焦，避免用复杂定制换取短期订单。",
+    comparedWith: "相比复杂定制，标准化套装更符合有限工时，也更容易验证真实利润。",
     counterpoint: "若用户把独特定制视为核心价值，过度标准化可能削弱购买理由。",
     confidence: "Medium",
   },
@@ -38,6 +45,7 @@ export const marketFindings = [
     finding: "手作家居已是可理解的成熟购买类别，差异主要来自风格、品质稳定性与场景表达。",
     evidence: "Demo Data 中已有本地手作市集卖家与批量家居替代品，说明用户并不需要被教育什么是杯垫。",
     implication: "进入市场的重点应是解释为什么选择这一套，而不是解释产品基本用途。",
+    comparedWith: "相比教育新品类，差异化表达和稳定品质更影响选择。",
     counterpoint: "数字图解面对的是制作者，与成品购买者的成熟度和判断标准不同。",
     confidence: "Medium",
   },
@@ -48,6 +56,7 @@ export const marketFindings = [
     finding: "启动资金门槛较低，但稳定供货、人工效率和一致品质构成持续门槛。",
     evidence: "Demo Project 的预算为小额测试规模，风险明确包含制作时间限制销量与价格敏感。",
     implication: "可以低成本进入，但不能把低启动成本误解为容易获得可持续利润。",
+    comparedWith: "相比启动资金，持续工时与交付一致性是更关键的进入门槛。",
     counterpoint: "如果采用预售、限量批次或数字产品，部分供货压力可以被降低。",
     confidence: "High",
   },
@@ -58,6 +67,7 @@ export const marketFindings = [
     finding: "当前更适合先验证本地或国内需求，国际市场暂不应成为首轮重点。",
     evidence: "Founder Profile 的国际市场偏好会参与 Founder Fit；Demo Founder 当前不偏好国际市场。",
     implication: "首轮渠道、定价和交付设计可围绕熟悉的国内购买环境。",
+    comparedWith: "相比跨境销售，国内小范围测试的沟通与履约成本更低。",
     counterpoint: "数字图解天然具备跨境交付优势，国内验证不应被视为永久边界。",
     confidence: "Low",
   },
@@ -68,6 +78,7 @@ export const marketFindings = [
     finding: "核心风险是人工时间压缩利润，以及目标用户对价格较敏感。",
     evidence: demoProject.market.risks.join("；"),
     implication: "验证必须同时观察购买意愿与实际制作耗时，不能只看点赞或咨询。",
+    comparedWith: "相比互动数据，原价订单与真实工时更能判断机会质量。",
     counterpoint: "礼赠场景和稳定品质可能支持比日常自用更高的价格接受度。",
     confidence: "High",
   },
@@ -83,6 +94,9 @@ export const customerSegments = [
     buyingMotivation: demoProject.market.customerSegments[0]?.buyingMotivation ?? [],
     barriers: ["担心手作溢价过高", "难以在线判断耐用性与清洁难度"],
     priceSensitivity: "Medium–High：会比较批量产品，但可能为成套设计与稳定品质多付一些。",
+    buyingTrigger: "看到适配自己空间的成套配色，并确认耐用、易清洁和交付时间。",
+    willingnessToPay: "中等偏谨慎｜愿为完整设计和稳定品质加价，但会与批量产品比较。",
+    founderFit: "高｜现有钩织与摄影能力能直接制作、展示样品，且无需复杂定制。",
     unmetNeeds: "兼顾手作质感、实用性、可负担价格与清晰养护说明的小套装。",
     alternatives: ["购买批量生产的杯垫", "用现有餐垫或纸巾替代", "收藏灵感但不购买"],
     statedVsBehavior: "可能会说喜欢独特手作，但实际购买更受价格、配色适配和清洁便利影响。",
@@ -99,6 +113,9 @@ export const customerSegments = [
     buyingMotivation: ["礼物有故事", "外观完整", "价格容易接受"],
     barriers: ["不了解收礼者风格", "临近日期时无法等待制作"],
     priceSensitivity: "Medium：比自用更看重完整体验，但仍需要明确的预算档位。",
+    buyingTrigger: "临近生日或乔迁，需要一份可直接送出且能准时到达的小礼物。",
+    willingnessToPay: "中等｜愿为包装与省心多付费，但交付时效优先于高度定制。",
+    founderFit: "中等｜适合标准化生产，但包装与准时履约会增加运营要求。",
     unmetNeeds: "无需定制沟通、交付预期清楚的标准化手作礼赠套装。",
     alternatives: ["连锁生活方式商店礼品", "鲜花或食品", "临时购买通用礼盒"],
     statedVsBehavior: "可能强调心意与独特，实际会优先选择能准时送达、无需反复沟通的方案。",
@@ -121,6 +138,15 @@ export const competitionSummary = [
   ["Unrealistic for Solo Founder", "依靠大量 SKU、持续现货和低价走量竞争，对有限工时的个人创业者不现实。"],
 ] as const;
 
+export const priorityCustomerDecision = {
+  why: "需求场景更具体、现有替代方案明确，而且 Founder 可直接用样品验证，不必先建立受众或复杂服务流程。",
+  comparedWith: "轻量礼赠购买者也有潜力，但需求更受日期、包装和交付稳定性影响，首轮运营变量更多。",
+  evidence: "Demo Data 同时记录小成本改善空间、批量产品缺少个性，以及实用和手作质感等购买动机。",
+  risk: "审美兴趣可能停留在收藏或点赞，未必转化为覆盖工时的原价订单。",
+  nextTest: "向 5 位租房布置爱好者展示两组固定配色与目标价格，记录原价预订和拒绝原因。",
+  confidence: "Medium",
+};
+
 export const opportunities = [
   {
     id: "standard-sets",
@@ -133,6 +159,7 @@ export const opportunities = [
     implication: "首轮应限制 SKU，并把准时交付、成套体验与真实工时作为同等重要的验证指标。",
     risk: "人工制作时间仍可能使利润不足。",
     confidence: "High",
+    scores: { need: 8, differentiation: 8, founderFit: 8, testability: 9, risk: 6 },
     counterpoint: "标准化可能降低追求独一无二用户的吸引力。",
     validation: "记录目标价格下的原价购买，以及每套真实制作、包装与沟通耗时。",
     fit: { skills: 3, time: 2, budget: 3, preferences: ["inventory"] },
@@ -148,6 +175,7 @@ export const opportunities = [
     implication: "可以先制作一个最小图解样稿，以较少持续工时验证另一种收入方式。",
     risk: "Demo Data 尚未提供图解购买需求的直接证据。",
     confidence: "Medium",
+    scores: { need: 5, differentiation: 7, founderFit: 8, testability: 8, risk: 7 },
     counterpoint: "会制作成品不等于能清楚教学，用户也可能优先使用免费教程。",
     validation: "邀请目标用户按样稿独立完成，并验证是否愿意为清晰度和设计付费。",
     fit: { skills: 2, time: 3, budget: 3, preferences: ["digitalProducts", "contentCreation"] },
@@ -163,6 +191,7 @@ export const opportunities = [
     implication: "除非价格足以覆盖沟通与返工，否则不应把复杂定制作为当前主要机会。",
     risk: "沟通、返工和单件制作会占用大量不可复用工时。",
     confidence: "High",
+    scores: { need: 6, differentiation: 6, founderFit: 3, testability: 5, risk: 9 },
     counterpoint: "若只开放少量高价名额，定制可能成为研究需求的窗口。",
     validation: "在不承诺交付的前提下访谈定制需求，并核对可接受价格是否覆盖全部工时。",
     fit: { skills: 2, time: 0, budget: 2, preferences: ["oneToOneService"] },

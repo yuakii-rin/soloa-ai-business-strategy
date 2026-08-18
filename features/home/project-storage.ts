@@ -1,6 +1,17 @@
 import type { Project } from "@/types/project";
+import { demoProject } from "../../data/demo/demo-project.ts";
 
 export const HOME_STORAGE_KEY = "soloa.project.v1";
+export const HOME_UI_STORAGE_KEY = "soloa.home.ui.v2";
+
+export type HomeUiState = {
+  step: number;
+  buildType: string;
+  asyncWork: boolean;
+  simpleOperations: boolean;
+};
+
+export const EMPTY_HOME_UI: HomeUiState = { step: 0, buildType: "", asyncWork: false, simpleOperations: false };
 
 export const EMPTY_PROJECT = {
   version: 1,
@@ -107,6 +118,42 @@ export const EMPTY_PROJECT = {
   },
 } satisfies Project;
 
+export const DEMO_PROJECT: Project = { ...demoProject, stage: "home" };
+
+export const DEMO_HOME_UI: HomeUiState = { step: 5, buildType: "Digital Products", asyncWork: true, simpleOperations: true };
+
+export function initializeDemoProject(): Project {
+  for (const key of [
+    HOME_STORAGE_KEY,
+    "soloa.explore.reactions.v1",
+    "soloa.path.settings.v1",
+    "soloa.brand.kit.v1",
+    "soloa.launch.plan.v1",
+  ]) {
+    window.localStorage.removeItem(key);
+  }
+
+  return saveProject(DEMO_PROJECT);
+}
+
+export function restoreHomeUi(): HomeUiState {
+  const raw = window.localStorage.getItem(HOME_UI_STORAGE_KEY);
+  if (!raw) return EMPTY_HOME_UI;
+  try {
+    const value = JSON.parse(raw) as Partial<HomeUiState>;
+    return {
+      step: Number.isInteger(value.step) ? Math.min(5, Math.max(0, value.step as number)) : 0,
+      buildType: typeof value.buildType === "string" ? value.buildType : "",
+      asyncWork: value.asyncWork === true,
+      simpleOperations: value.simpleOperations === true,
+    };
+  } catch { return EMPTY_HOME_UI; }
+}
+
+export function saveHomeUi(value: HomeUiState) {
+  window.localStorage.setItem(HOME_UI_STORAGE_KEY, JSON.stringify(value));
+}
+
 export function restoreProject() {
   const stored = window.localStorage.getItem(HOME_STORAGE_KEY);
 
@@ -115,7 +162,18 @@ export function restoreProject() {
   try {
     const project = JSON.parse(stored) as Partial<Project>;
     if (!project.businessIdea || !project.founder || !project.goals || !project.constraints || !project.market || !project.path || !project.brand || !project.launch) return EMPTY_PROJECT;
-    return { ...project, version: 1 } as Project;
+    return {
+      ...EMPTY_PROJECT,
+      ...project,
+      version: 1,
+      founder: {
+        ...EMPTY_PROJECT.founder,
+        ...project.founder,
+        preferences: { ...EMPTY_PROJECT.founder.preferences, ...project.founder.preferences },
+      },
+      businessIdea: { ...EMPTY_PROJECT.businessIdea, ...project.businessIdea },
+      goals: { ...EMPTY_PROJECT.goals, ...project.goals },
+    } as Project;
   } catch {
     return EMPTY_PROJECT;
   }
@@ -187,17 +245,11 @@ export function buildConstraints(project: Project) {
 export function isReadyForExplore(project: Project) {
   return Boolean(
     project.businessIdea.summary.trim() &&
-      project.businessIdea.problem.trim() &&
-      project.businessIdea.solution.trim() &&
-      project.businessIdea.category.trim() &&
       project.founder.skills.length &&
-      project.founder.experience.trim() &&
       project.founder.weeklyHours > 0 &&
       project.founder.currency.trim() &&
-      project.founder.revenueGoal > 0 &&
+      project.founder.budget !== 0 &&
       project.founder.targetMarket.trim() &&
-      project.goals.primary.trim() &&
-      project.goals.priority.trim() &&
-      project.goals.timeframe.trim(),
+      project.goals.primary.trim(),
   );
 }

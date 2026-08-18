@@ -36,13 +36,13 @@ export const WEIGHT_LABELS: Record<keyof PathWeights, string> = {
 };
 
 export const MODEL_LABELS: Record<BusinessModelType, string> = {
-  "handmade-products": "Handmade Products",
-  "digital-products": "Digital Products",
-  services: "Services",
-  courses: "Courses",
-  membership: "Membership",
-  "content-business": "Content Business",
-  "brand-partnerships": "Brand Partnerships",
+  "handmade-products": "Handmade Products｜手工成品",
+  "digital-products": "Digital Products｜数字产品",
+  services: "Services｜服务",
+  courses: "Courses｜课程",
+  membership: "Membership｜会员订阅",
+  "content-business": "Content Business｜内容业务",
+  "brand-partnerships": "Brand Partnerships｜品牌合作",
 };
 
 export const BUSINESS_MODELS: readonly BusinessModel[] = [

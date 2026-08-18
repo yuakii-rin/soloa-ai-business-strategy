@@ -17,7 +17,7 @@ export function Sidebar() {
         Soloa
       </Link>
       <nav className="sidebar-nav" aria-label="Main modules">
-        {navigationItems.map((item) => {
+        {navigationItems.map((item, index) => {
           const isActive = isActiveRoute(pathname, item.href);
 
           return (
@@ -27,11 +27,16 @@ export function Sidebar() {
               aria-current={isActive ? "page" : undefined}
               key={item.href}
             >
-              {item.label}
+              <span className="nav-index">{String(index + 1).padStart(2, "0")}</span>
+              <span>{item.label}</span>
             </Link>
           );
         })}
       </nav>
+      <div className="sidebar-footer" aria-hidden="true">
+        <span>Independent practice</span>
+        <span>Visual Sprint 01</span>
+      </div>
     </aside>
   );
 }

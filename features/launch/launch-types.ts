@@ -84,4 +84,5 @@ export type ChannelComparison = {
   cost: string;
   time: string;
   risk: string;
+  notYetReason: string;
 };

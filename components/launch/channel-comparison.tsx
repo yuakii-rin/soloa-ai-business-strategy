@@ -1,20 +1,17 @@
-import { Badge, Card, Tag } from "@/components/ui";
+import { Badge } from "@/components/ui";
 import type { ChannelComparison as ChannelComparisonItem } from "@/features/launch/launch-types";
 import styles from "@/features/launch/launch.module.css";
 
 export function ChannelComparison({ items, selected }: { items: ChannelComparisonItem[]; selected: string[] }) {
   return (
-    <div className={styles.channelGrid} aria-label="Channel comparison">
+    <div className={styles.channelTableWrap}><table className={styles.channelTable} aria-label="Channel comparison">
+      <thead><tr><th>Channel</th><th>Why It Fits</th><th>Setup Cost</th><th>Time</th><th>Main Risk</th><th>Not Yet Reason</th></tr></thead><tbody>
       {items.map((item) => {
         const active = selected.includes(item.name);
         return (
-          <Card key={item.name} title={item.name} actions={active ? <Badge variant="success">Selected</Badge> : <Badge>Compare</Badge>}>
-            <p>{item.fit}</p>
-            <div className={styles.tags}><Tag>Cost: {item.cost}</Tag><Tag>Time: {item.time}</Tag></div>
-            <p className={styles.muted}><strong>Main Risk</strong> {item.risk}</p>
-          </Card>
+          <tr key={item.name} className={active ? styles.selectedChannel : undefined}><th scope="row"><span>{item.name}</span>{active ? <Badge variant="success">Selected</Badge> : null}</th><td>{item.fit}</td><td>{item.cost}</td><td>{item.time}</td><td>{item.risk}</td><td>{item.notYetReason}</td></tr>
         );
       })}
-    </div>
+      </tbody></table></div>
   );
 }

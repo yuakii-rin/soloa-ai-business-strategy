@@ -21,8 +21,8 @@ export function MobileNavigation() {
         </Link>
         <details className="mobile-module-menu">
           <summary aria-label={`Current module: ${activeItem.label}. Open module navigation`}>
-            <span><small>Current module</small>{activeItem.label}</span>
-            <strong>{activeIndex + 1} / {navigationItems.length}</strong>
+            <span><small>Module</small><strong>{activeItem.label}</strong></span>
+            <b>{String(activeIndex + 1).padStart(2, "0")} / {String(navigationItems.length).padStart(2, "0")}</b>
           </summary>
           <nav className="mobile-module-sheet" aria-label="Main modules">
             {navigationItems.map((item, index) => {

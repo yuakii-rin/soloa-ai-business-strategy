@@ -10,7 +10,8 @@ import { CHANNEL_COMPARISONS, createDemoLaunchDraft, MODEL_LABELS } from "./laun
 import { getLaunchReadiness, readLaunchContext, saveLaunchDraft } from "./launch-storage";
 import type { ChannelsDraft, FirstOfferDraft, LaunchDraft, PricingDraft, ValidationDraft } from "./launch-types";
 import styles from "./launch.module.css";
-import { ExpandableDetails, InsightSummary, KeyTakeaways, ScoreGrid } from "@/components/visual-synthesis";
+import { ExpandableDetails, InsightSummary } from "@/components/visual-synthesis";
+import { EditorialCanvas } from "@/components/editorial-canvas";
 
 const channelOptions = CHANNEL_COMPARISONS.map(({ name }) => ({ label: name, value: name }));
 const offerTypes = Object.entries(MODEL_LABELS).map(([value, label]) => ({ value, label }));
@@ -55,10 +56,10 @@ export function LaunchWorkspace() {
 
   if (!loaded) return null;
   if (!project || !pathConfirmed) {
-    return <PageContainer><EmptyState title="请先确认商业路径" description="Launch 需要读取 Path 中主动确认的 Selected Path、Alternative、Main Risk 与 Validation Questions。确认前不会进入完整 Launch Planner。" primaryAction={<Link className={styles.linkButton} href="/path">Back to Path</Link>} /></PageContainer>;
+    return <PageContainer className={styles.workspace}><EditorialCanvas /><EmptyState title="请先确认商业路径" description="Launch 需要读取 Path 中主动确认的 Selected Path、Alternative、Main Risk 与 Validation Questions。确认前不会进入完整 Launch Planner。" primaryAction={<Link className={styles.linkButton} href="/path">Back to Path</Link>} /></PageContainer>;
   }
   if (!brandReady) {
-    return <PageContainer><EmptyState title="请先将 Brand 标记为 Ready" description="第一次上线需要稳定的 Brand Foundation 与 Messaging。请返回 Brand 完成检查并主动标记 Ready，之后才能进入完整 Launch Planner。" primaryAction={<Link className={styles.linkButton} href="/brand">Back to Brand</Link>} /></PageContainer>;
+    return <PageContainer className={styles.workspace}><EditorialCanvas /><EmptyState title="请先将 Brand 标记为 Ready" description="第一次上线需要稳定的 Brand Foundation 与 Messaging。请返回 Brand 完成检查并主动标记 Ready，之后才能进入完整 Launch Planner。" primaryAction={<Link className={styles.linkButton} href="/brand">Back to Brand</Link>} /></PageContainer>;
   }
   if (!draft) return null;
 
@@ -95,12 +96,13 @@ export function LaunchWorkspace() {
 
   return (
     <PageContainer className={styles.workspace}>
+      <EditorialCanvas />
       <header className={styles.pageHeader}>
         <div><span className={styles.eyebrow}>Launch · First market test</span><h1>{activeDraft.firstOffer.offerName || "Build the smallest credible launch."}</h1><p>把已确认的商业路径与品牌基础，收敛成一个低成本、可执行、可验证的第一次市场测试。</p></div>
         <Badge variant={readiness.readyToLaunch ? "success" : readiness.canConfirm ? "info" : "warning"}>{readiness.readyToLaunch ? "Ready to Launch" : readiness.canConfirm ? "Ready for Decision" : "In Progress"}</Badge>
       </header>
 
-      <InsightSummary label="Launch decision" finding={activeDraft.firstOffer.coreValue} status={<Badge variant={readiness.readyToLaunch ? "success" : "warning"}>{readiness.completed}/6 ready</Badge>}><dl className={styles.decisionFacts}><div><dt>First Offer</dt><dd>{activeDraft.firstOffer.offerName}</dd></div><div><dt>Largest Risk</dt><dd>{mainRisk || activeDraft.channels.mainRisk}</dd></div><div><dt>Next Action</dt><dd>{activeDraft.validation.nextDecision}</dd></div></dl></InsightSummary>
+      <InsightSummary label="Launch Direction｜启动方向" finding={activeDraft.firstOffer.coreValue} status={<Badge variant={readiness.readyToLaunch ? "success" : "warning"}>{readiness.completed}/6 ready</Badge>}><dl className={styles.decisionFacts}><div><dt>First Offer</dt><dd>{activeDraft.firstOffer.offerName}</dd></div><div><dt>Target Customer</dt><dd>{targetCustomer}</dd></div><div><dt>Price Range</dt><dd>{activeDraft.pricing.recommendedRange}</dd></div><div><dt>Primary Channel</dt><dd>{activeDraft.channels.primaryChannel}</dd></div><div><dt>Launch Readiness</dt><dd>{readiness.completed}/6 checks</dd></div><div><dt>Next Action</dt><dd>{activeDraft.validation.nextDecision}</dd></div></dl></InsightSummary>
 
       <InfoBox title="Local first">所有编辑仅保存在当前浏览器。清除浏览器数据可能导致 Launch 计划丢失。</InfoBox>
 
@@ -126,8 +128,8 @@ export function LaunchWorkspace() {
 
       <Section>
         <SectionHeader title="First Offer" description="第一版只保留一个商业模式和最小可信范围，并明确暂时不做的内容。" actions={<Badge>First Offer</Badge>} />
-        <ScoreGrid items={[{ label: "Offer", value: activeDraft.firstOffer.offerName }, { label: "Customer", value: targetCustomer }, { label: "Setup", value: activeDraft.firstOffer.estimatedSetupTime }, { label: "Weekly Delivery", value: activeDraft.firstOffer.estimatedWeeklyDeliveryTime }]} />
-        <Card><div className={styles.formGrid}>
+        <div className={styles.offerSummary}><div><span>Offer</span><strong>{activeDraft.firstOffer.offerName}</strong></div><div><span>Audience</span><strong>{targetCustomer}</strong></div><div><span>Core Value</span><strong>{activeDraft.firstOffer.coreValue}</strong></div><div><span>Included</span><p>{activeDraft.firstOffer.included}</p></div><div><span>Excluded</span><p>{activeDraft.firstOffer.excluded}</p></div><div><span>Delivery</span><p>{activeDraft.firstOffer.deliveryMethod}</p></div><div><span>Setup Time</span><strong>{activeDraft.firstOffer.estimatedSetupTime}</strong></div><div><span>Weekly Time</span><strong>{activeDraft.firstOffer.estimatedWeeklyDeliveryTime}</strong></div></div>
+        <ExpandableDetails title="Edit First Offer details｜编辑详细范围"><Card><div className={styles.formGrid}>
           <Input label="Offer Name" value={activeDraft.firstOffer.offerName} onChange={(event) => updateOffer("offerName", event.currentTarget.value)} />
           <Select label="Offer Type" value={activeDraft.firstOffer.offerType} options={offerTypes} onChange={(event) => updateOffer("offerType", event.currentTarget.value)} />
           <Input label="Target Customer" value={activeDraft.firstOffer.targetCustomer} onChange={(event) => updateOffer("targetCustomer", event.currentTarget.value)} />
@@ -138,14 +140,14 @@ export function LaunchWorkspace() {
           <Input label="Delivery Method" value={activeDraft.firstOffer.deliveryMethod} onChange={(event) => updateOffer("deliveryMethod", event.currentTarget.value)} />
           <Input label="Estimated Setup Time" value={activeDraft.firstOffer.estimatedSetupTime} onChange={(event) => updateOffer("estimatedSetupTime", event.currentTarget.value)} />
           <Input label="Estimated Weekly Delivery Time" value={activeDraft.firstOffer.estimatedWeeklyDeliveryTime} onChange={(event) => updateOffer("estimatedWeeklyDeliveryTime", event.currentTarget.value)} />
-        </div></Card>
+        </div></Card></ExpandableDetails>
       </Section>
 
       <Section>
         <SectionHeader title="Pricing" description="使用 Founder 的 currency 做方向性成本与价格记录。所有早期数值都需要用真实报价与交付时间复核。" actions={<Switch checked={showAssumptions} onCheckedChange={setShowAssumptions} label="Show Demo Assumptions" />} />
-        <div className={styles.priceCards}><MetricCard title="Estimated Cost" value={`${activeDraft.pricing.currency} ${activeDraft.pricing.estimatedTotalCost}`} /><MetricCard title="Recommended Range" value={activeDraft.pricing.recommendedRange} /><MetricCard title="Minimum Price" value={`${activeDraft.pricing.currency} ${activeDraft.pricing.minimumViablePrice}`} /></div>
+        <div className={styles.priceCards}><MetricCard title="Material Cost" value={`${activeDraft.pricing.currency} ${activeDraft.pricing.materialCost}`} description="Demo Assumption｜演示假设" /><MetricCard title="Tool Cost" value={`${activeDraft.pricing.currency} ${activeDraft.pricing.toolCost}`} description="Demo Assumption｜演示假设" /><MetricCard title="Platform Cost" value={`${activeDraft.pricing.currency} ${activeDraft.pricing.platformCost}`} description="Demo Assumption｜演示假设" /><MetricCard title="Time Cost" value={`${activeDraft.pricing.currency} ${activeDraft.pricing.timeCost}`} description="Demo Assumption｜演示假设" /><MetricCard title="Total Cost" value={activeDraft.pricing.estimatedTotalCost} description="Demo Assumption｜演示假设" /><MetricCard title="Minimum Price" value={`${activeDraft.pricing.currency} ${activeDraft.pricing.minimumViablePrice}`} description="User Input｜用户输入" /><MetricCard title="Recommended Range" value={activeDraft.pricing.recommendedRange} description="User Input｜用户输入" /><MetricCard title="Margin Estimate" value={activeDraft.pricing.marginEstimate} description="Directional｜方向性判断" /></div>
         {showAssumptions ? <InfoBox variant="warning" title="Demo Assumption">Material、Tool、Platform、Time Cost 与 Estimated Total Cost 是 Demo 假设；Currency、预算与业务目标来自 Founder 输入。所有数值均可修改。</InfoBox> : null}
-        <Card><div className={styles.formGrid}>
+        <ExpandableDetails title="Edit cost assumptions｜编辑成本假设"><Card><div className={styles.formGrid}>
           <Input label="Currency" value={activeDraft.pricing.currency} readOnly helperText="读取自 Founder Profile。" />
           <Input label="Material Cost" value={activeDraft.pricing.materialCost} onChange={(event) => updatePricing("materialCost", event.currentTarget.value)} />
           <Input label="Tool Cost" value={activeDraft.pricing.toolCost} onChange={(event) => updatePricing("toolCost", event.currentTarget.value)} />
@@ -157,12 +159,13 @@ export function LaunchWorkspace() {
           <Input label="Minimum Viable Price" value={activeDraft.pricing.minimumViablePrice} onChange={(event) => updatePricing("minimumViablePrice", event.currentTarget.value)} />
           <Textarea label="Margin Estimate" helperText="只做方向性说明，不承诺精确利润。" value={activeDraft.pricing.marginEstimate} onChange={(event) => updatePricing("marginEstimate", event.currentTarget.value)} />
           <Textarea label="Pricing Assumptions" value={activeDraft.pricing.pricingAssumptions} onChange={(event) => updatePricing("pricingAssumptions", event.currentTarget.value)} />
-        </div></Card>
+        </div></Card></ExpandableDetails>
       </Section>
 
       <Section>
         <SectionHeader title="Channels" description="比较首轮可用渠道，只选择能在当前预算与时间内获得反馈的最小组合，不连接任何平台。" />
-        <Card><div className={styles.formGrid}>
+        <div className={styles.channelRoles}><div><span>Primary Channel</span><strong>{activeDraft.channels.primaryChannel}</strong></div><div><span>Secondary Channel</span><strong>{activeDraft.channels.secondaryChannel}</strong></div><div><span>Content Channel</span><strong>{activeDraft.channels.contentChannel}</strong></div><div><span>Sales Channel</span><strong>{activeDraft.channels.salesChannel}</strong></div></div>
+        <ExpandableDetails title="Edit channel roles｜编辑渠道角色"><Card><div className={styles.formGrid}>
           <Select label="Primary Channel" value={activeDraft.channels.primaryChannel} options={channelOptions} onChange={(event) => updateChannels("primaryChannel", event.currentTarget.value)} />
           <Select label="Secondary Channel" value={activeDraft.channels.secondaryChannel} options={channelOptions} onChange={(event) => updateChannels("secondaryChannel", event.currentTarget.value)} />
           <Select label="Content Channel" value={activeDraft.channels.contentChannel} options={[...channelOptions, { label: "None yet", value: "None yet" }]} onChange={(event) => updateChannels("contentChannel", event.currentTarget.value)} />
@@ -172,7 +175,7 @@ export function LaunchWorkspace() {
           <Input label="Time Requirement" value={activeDraft.channels.timeRequirement} onChange={(event) => updateChannels("timeRequirement", event.currentTarget.value)} />
           <Textarea label="Main Risk" value={activeDraft.channels.mainRisk} onChange={(event) => updateChannels("mainRisk", event.currentTarget.value)} />
           <Textarea label="What Not to Use Yet" value={activeDraft.channels.whatNotToUseYet} onChange={(event) => updateChannels("whatNotToUseYet", event.currentTarget.value)} />
-        </div></Card>
+        </div></Card></ExpandableDetails>
         <ChannelComparison items={CHANNEL_COMPARISONS} selected={[activeDraft.channels.primaryChannel, activeDraft.channels.secondaryChannel, activeDraft.channels.contentChannel, activeDraft.channels.salesChannel]} />
       </Section>
 
@@ -183,7 +186,8 @@ export function LaunchWorkspace() {
 
       <Section>
         <SectionHeader title="Validation" description="先定义什么证据支持继续、调整或停止，再开始第一次市场测试。商业成功不会由系统自动判断。" />
-        <KeyTakeaways items={[{ label: "Continue", value: activeDraft.validation.successSignal, tone: "success" }, { label: "Adjust", value: activeDraft.validation.adjustSignal, tone: "warning" }, { label: "Stop", value: activeDraft.validation.stopSignal, tone: "neutral" }]} />
+        <div className={styles.validationSignals}><article><span>Success</span><strong>Success Signal</strong><p>{activeDraft.validation.successSignal}</p></article><article><span>Adjust</span><strong>Adjust Signal</strong><p>{activeDraft.validation.adjustSignal}</p></article><article><span>Stop</span><strong>Stop Signal</strong><p>{activeDraft.validation.stopSignal}</p></article></div>
+        <div className={styles.reviewStrip}><div><span>Review Date</span><strong>{activeDraft.validation.reviewDate}</strong></div><div><span>Next Decision</span><strong>{activeDraft.validation.nextDecision}</strong></div></div>
         <div className={styles.twoColumn}>
           <Card title="Assumptions & Questions"><p className={styles.muted}>{activeDraft.validation.validationQuestions[0]}</p><ExpandableDetails title="Edit assumptions, questions & metrics"><div className={styles.stack}><Textarea label="Key Assumptions" value={activeDraft.validation.keyAssumptions} onChange={(event) => updateValidation("keyAssumptions", event.currentTarget.value)} /><Textarea label="Validation Questions" helperText="每行一个问题。" value={joined(activeDraft.validation.validationQuestions)} onChange={(event) => updateValidation("validationQuestions", lines(event.currentTarget.value))} /><Textarea label="Success Metrics" helperText="每行一个可观察指标。" value={joined(activeDraft.validation.successMetrics)} onChange={(event) => updateValidation("successMetrics", lines(event.currentTarget.value))} /></div></ExpandableDetails></Card>
           <Card title="Signals"><div className={styles.stack}><Textarea label="Success Signal" value={activeDraft.validation.successSignal} onChange={(event) => updateValidation("successSignal", event.currentTarget.value)} /><Textarea label="Adjust Signal" value={activeDraft.validation.adjustSignal} onChange={(event) => updateValidation("adjustSignal", event.currentTarget.value)} /><Textarea label="Stop Signal" value={activeDraft.validation.stopSignal} onChange={(event) => updateValidation("stopSignal", event.currentTarget.value)} /></div></Card>
